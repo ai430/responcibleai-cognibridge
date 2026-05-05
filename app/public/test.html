@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test</title>
+</head>
+<body>
+    <div id="test">Testing modules...</div>
+    <script type="module">
+        try {
+            import('./shared/portal-common.js').then(module => {
+                document.getElementById('test').innerHTML = 'Modules work! API_BASE: ' + module.API_BASE;
+            }).catch(err => {
+                document.getElementById('test').innerHTML = 'Module error: ' + err.message;
+            });
+        } catch (e) {
+            document.getElementById('test').innerHTML = 'Import error: ' + e.message;
+        }
+    </script>
+</body>
+</html>
